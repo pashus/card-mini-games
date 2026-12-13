@@ -1,16 +1,7 @@
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardTitle,
-} from "@/components/ui/card";
 import { useCards } from "@/hooks";
 import type { IYnCard } from "@/types";
-import { Link, useSearchParams } from "react-router-dom";
+import { useSearchParams } from "react-router-dom";
 import { HiOutlineLightBulb } from "react-icons/hi";
-import { BiLike } from "react-icons/bi";
-import { BiTimeFive } from "react-icons/bi";
-import { HiArrowsUpDown } from "react-icons/hi2";
 import { YnSkeletonGrid } from "./yn-skeleton";
 import { YnRulesModal } from "./yn-rules-modal";
 import {
@@ -23,6 +14,7 @@ import {
 } from "../ui/pagination";
 import { TextArrow } from "../text-arrow";
 import { useEffect } from "react";
+import { YnCard } from "./yn-card";
 
 export function Yn() {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -34,7 +26,7 @@ export function Yn() {
   const { data: cards, isLoading, isError } = useCards({ page, limit, idSort });
 
   useEffect(() => {
-    window.scrollTo({ behavior: "smooth", top: 0 });
+    window.scrollTo({ behavior: "auto", top: 0 });
   }, [page]);
 
   const totalPages = cards?.meta.pagination.totalPages || 1;
@@ -95,53 +87,9 @@ export function Yn() {
           )}
 
           {!isLoading && (cards?.data.length ?? 0) > 0 && (
-            <div className="bg-cards-list grid grid-cols-1 gap-6 rounded-lg p-6 shadow sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+            <div className="bg-cards-list xs:gap-6 xs:grid-cols-2 grid grid-cols-1 gap-2 rounded-lg p-6 shadow sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
               {cards?.data.map((card: IYnCard) => (
-                <Link key={card.id} to={`/yes-no-game/card/${card.id}`}>
-                  <Card
-                    className="h-100 overflow-hidden py-0 transition hover:-translate-y-1 hover:shadow-lg"
-                    style={{ backgroundColor: card.cardColor }}
-                  >
-                    <img
-                      src={card.image}
-                      alt={card.title}
-                      className="h-48 w-full object-cover"
-                    />
-                    <CardContent className="p-4 pt-0">
-                      <CardTitle className="text-center text-xl">
-                        {card.title}
-                      </CardTitle>
-                      <CardDescription className="line-clamp-3">
-                        {card.question}
-                      </CardDescription>
-                      <CardContent className="mt-2 flex justify-between px-0">
-                        <div className="text-md flex items-center gap-1">
-                          <BiLike strokeWidth={0.5} />
-                          {card.liked + "%"}
-                        </div>
-                        <div className="text-md flex items-center gap-1">
-                          <BiTimeFive strokeWidth={0.5} />
-                          {card.duration + " мин."}
-                        </div>
-                        <div className="text-md flex items-center gap-1">
-                          <HiArrowsUpDown strokeWidth={0.5} />
-                          {card.difficulty + "/10"}
-                        </div>
-                      </CardContent>
-                      <div className="scrollbar-hide flex flex-row gap-2 overflow-x-auto whitespace-nowrap">
-                        {card.categories.map((category) => (
-                          <div
-                            key={category.id}
-                            className="mt-1 flex items-center rounded-xl px-2 py-1 text-center text-sm font-medium shadow-sm select-none"
-                            style={{ backgroundColor: category.color }}
-                          >
-                            {category.name}
-                          </div>
-                        ))}
-                      </div>
-                    </CardContent>
-                  </Card>
-                </Link>
+                <YnCard key={card.id} card={card} />
               ))}
             </div>
           )}

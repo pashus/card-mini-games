@@ -1,8 +1,8 @@
 export { Yn } from "./yes-no-comps/yn";
 export { SearchInput } from "./search-input";
 export { Footer } from "./layout/footer";
-export { YnCard } from "./yes-no-comps/yn-card";
-export { YnCardSkeleton } from "./yes-no-comps/yn-card-skeleton";
+export { YnCardDetail } from "./yes-no-comps/yn-card-detail";
+export { YnCardDetailSkeleton } from "./yes-no-comps/yn-card-detail-skeleton";
 export { Header } from "./layout/header";
 export { Home } from "./home/home";
 export { YnSkeleton } from "./yes-no-comps/yn-skeleton";
@@ -24,3 +24,4 @@ export * from "./admin";
 export * from "./routes";
 export { YnAdminDeleteCardModal } from "./yes-no-comps/yn-admin-delete-card-modal";
 export * from "./yes-no-comps/yn-admin-create-categories-modal";
+export * from "./yes-no-comps/yn-card";

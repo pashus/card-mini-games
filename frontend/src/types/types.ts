@@ -64,7 +64,7 @@ export interface IYnDeleteCardResponse {
 export interface IYnCardsParams {
   page: number;
   limit: number;
-  idSort: string | null;
+  idSort?: string | null;
   nameSort?: string | null;
 }
 

@@ -1,7 +1,7 @@
 import { Card } from "../ui/card";
 import { Skeleton } from "../ui/skeleton";
 
-export function YnCardSkeleton() {
+export function YnCardDetailSkeleton() {
   return (
     <Card className="flex w-full max-w-5xl flex-col overflow-hidden shadow-2xl lg:grid lg:h-[420px] lg:grid-cols-3">
       <div className="flex items-center justify-center px-8 lg:px-0 lg:pl-8">

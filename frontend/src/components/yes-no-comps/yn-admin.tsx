@@ -33,12 +33,11 @@ export function YnAdmin() {
 
   useEffect(() => {
     if (window.innerWidth < 768)
-      tableRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+      tableRef.current?.scrollIntoView({ behavior: "auto", block: "start" });
   }, [limit, page]);
 
   useEffect(() => {
-    if (window.innerWidth >= 768)
-      window.scrollTo({ behavior: "smooth", top: 0 });
+    if (window.innerWidth >= 768) window.scrollTo({ behavior: "auto", top: 0 });
   }, [page]);
 
   const totalPages = cards?.meta.pagination.totalPages || 1;

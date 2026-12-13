@@ -27,13 +27,13 @@ export function YnRulesModal() {
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
-      <DialogTrigger>
+      <DialogTrigger autoFocus={false}>
         <GiHelp
           strokeWidth={10}
           className="relative top-0.5 cursor-pointer text-3xl duration-200 hover:text-black/80"
         />
       </DialogTrigger>
-      <DialogContent>
+      <DialogContent showCloseButton={true}>
         <DialogHeader>
           <DialogTitle className="text-center">Правила игры</DialogTitle>
           <DialogDescription className="text-md list-none text-center">

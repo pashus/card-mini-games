@@ -10,7 +10,7 @@ export function Layout() {
   const isRipPage = location.pathname === "/rip";
 
   useEffect(() => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    window.scrollTo({ top: 0, behavior: "auto" });
   }, [location.pathname]); //мб + search
 
   return (
