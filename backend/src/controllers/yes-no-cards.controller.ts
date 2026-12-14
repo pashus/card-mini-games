@@ -6,11 +6,11 @@ import {
 import {
   createCardService,
   deleteCardService,
-  getCardSuggestionsService,
   getCardService,
   getCardsService,
   updateCardStatusService,
   updateCardService,
+  getCardsAdminService,
 } from "../services";
 import type { IYnCard, TYnCardModerationStatus, TYnCardStatus } from "../types";
 import { failure, success } from "../utils";
@@ -64,7 +64,7 @@ export async function suggestCard(req: any, res: any) {
   }
 }
 
-export async function getCardSuggestions(req: any, res: any) {
+export async function getCardsAdmin(req: any, res: any) {
   const status: TYnCardStatus = req.query.status ?? "PENDING";
   const page = Number(req.query.page ?? 1);
   const limit = Number(req.query.limit ?? 12);
@@ -79,13 +79,7 @@ export async function getCardSuggestions(req: any, res: any) {
 
   try {
     const { cards, total }: { cards: IYnCard[]; total: number } =
-      await getCardSuggestionsService(
-        status,
-        page,
-        limit,
-        idSort,
-        nameSort,
-      );
+      await getCardsAdminService(status, page, limit, idSort, nameSort);
     const totalPages = Math.ceil(total / limit);
 
     return res.status(200).json(
@@ -110,18 +104,12 @@ export async function getCardSuggestions(req: any, res: any) {
 
 export async function updateCardStatus(req: any, res: any) {
   const id = Number(req.params.id);
-  const status: TYnCardModerationStatus = req.body.status;
+  const status: TYnCardStatus = req.body.status;
 
-  if (!CARD_MODERATION_STATUSES[status]) {
+  if (!CARD_STATUSES[status]) {
     return res
       .status(400)
-      .json(
-        failure(
-          400,
-          CODE_ERROR[400],
-          "Статус должен быть PUBLISHED или REJECTED",
-        ),
-      );
+      .json(failure(400, CODE_ERROR[400], "Некорректный статус карточки"));
   }
 
   try {

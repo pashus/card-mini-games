@@ -19,7 +19,7 @@ export function useUpdateCardStatus() {
     mutationFn: ({ id, status }) => cardsQueries.updateCardStatus(id, status),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["cards"] });
-      queryClient.invalidateQueries({ queryKey: ["card-suggestions"] });
+      queryClient.invalidateQueries({ queryKey: ["cards-admin"] });
     },
     onError: (error) => {
       console.error("Ошибка при обновлении статуса карточки", error);

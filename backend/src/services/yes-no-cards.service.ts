@@ -92,11 +92,11 @@ export async function getCardsService(
   };
 }
 
-export async function getCardSuggestionsService(
+export async function getCardsAdminService(
   status: TYnCardStatus = "PENDING",
-  page = 1,
-  limit = 12,
-  idSort: "asc" | "desc" = "desc",
+  page: number,
+  limit: number,
+  idSort: "asc" | "desc",
   nameSort: "asc" | "desc" | undefined = undefined,
 ) {
   const cards = await prisma.yes_no_cards.findMany({
@@ -124,10 +124,10 @@ export async function getCardSuggestionsService(
 
 export async function updateCardStatusService(
   id: number,
-  status: Exclude<TYnCardStatus, "PENDING">,
+  status: TYnCardStatus,
 ) {
   const result = await prisma.yes_no_cards.updateMany({
-    where: { id, status: "PENDING" },
+    where: { id },
     data: { status },
   });
 

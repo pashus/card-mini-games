@@ -15,12 +15,14 @@ import {
 import { TextArrow } from "../text-arrow";
 import { useEffect } from "react";
 import { YnCard } from "./yn-card";
+import { PAGE_BASE, PUB_CARDS_LIMIT_BASE } from "@/constants";
+import { cn } from "@/lib/utils";
 
 export function Yn() {
   const [searchParams, setSearchParams] = useSearchParams();
 
-  const limit = 16;
-  const page = Number(searchParams.get("page")) || 1;
+  const limit = Number(searchParams.get("limit")) || PUB_CARDS_LIMIT_BASE;
+  const page = Number(searchParams.get("page")) || PAGE_BASE;
   const idSort = "desc";
 
   const { data: cards, isLoading, isError } = useCards({ page, limit, idSort });
@@ -87,7 +89,7 @@ export function Yn() {
           )}
 
           {!isLoading && (cards?.data.length ?? 0) > 0 && (
-            <div className="bg-cards-list xs:gap-6 xs:grid-cols-2 grid grid-cols-1 gap-2 rounded-lg p-6 shadow sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
+            <div className="bg-cards-list xs:grid-cols-2 grid grid-cols-1 gap-6 rounded-lg p-6 shadow sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
               {cards?.data.map((card: IYnCard) => (
                 <YnCard key={card.id} card={card} />
               ))}
@@ -113,7 +115,10 @@ export function Yn() {
                       <PaginationLink
                         onClick={() => setPage(pageNum)}
                         isActive={page === pageNum}
-                        className="hover:bg-muted border-foreground/40 cursor-pointer"
+                        className={cn(
+                          "hover:bg-muted cursor-pointer",
+                          page === pageNum && "hover:bg-[#f2ad62]",
+                        )}
                       >
                         {pageNum}
                       </PaginationLink>

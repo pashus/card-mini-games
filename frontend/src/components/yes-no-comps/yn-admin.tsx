@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
 import { useSearchParams } from "react-router-dom";
-import { useCardSuggestions, useCards } from "@/hooks";
+import { useCardsAdmin } from "@/hooks";
 import type { IYnCardStatus } from "@/types";
 import { Button } from "../ui/button";
 import {
@@ -22,35 +22,28 @@ export function YnAdmin() {
   const [searchParams, setSearchParams] = useSearchParams();
 
   const tableRef = useRef<HTMLDivElement>(null);
-  const limit = Number(searchParams.get("limit")) || 10;
+  const limit = Number(searchParams.get("limit")) || 32;
   const page = Number(searchParams.get("page")) || 1;
   const nameSort = searchParams.get("nameSort") || null;
   const idSort = searchParams.get("idSort") || null;
   const status = (searchParams.get("status") ?? "PUBLISHED") as IYnCardStatus;
 
-  const publishedCards = useCards({ page, limit, idSort, nameSort });
-  const moderatedCards = useCardSuggestions(
-    { page, limit, idSort, nameSort, status },
-    status !== "PUBLISHED",
-  );
-  const pendingCards = useCardSuggestions({
-    page: 1,
-    limit: 1,
+  const {
+    data: cards,
+    isLoading,
+    isFetching,
+    isError,
+  } = useCardsAdmin({ page, limit, idSort, nameSort, status });
+
+  // * для отображения количества и подзагрузки
+  const pendingCards = useCardsAdmin({
     status: "PENDING",
   });
 
-  const cards =
-    status === "PUBLISHED" ? publishedCards.data : moderatedCards.data;
-  const isLoading =
-    status === "PUBLISHED"
-      ? publishedCards.isLoading
-      : moderatedCards.isLoading;
-  const isFetching =
-    status === "PUBLISHED"
-      ? publishedCards.isFetching
-      : moderatedCards.isFetching;
-  const isError =
-    status === "PUBLISHED" ? publishedCards.isError : moderatedCards.isError;
+  // * для отображения количества и подзагрузки
+  const rejectedCards = useCardsAdmin({
+    status: "REJECTED",
+  });
 
   useEffect(() => {
     if (window.innerWidth < 768)
@@ -61,18 +54,9 @@ export function YnAdmin() {
     if (window.innerWidth >= 768) window.scrollTo({ behavior: "auto", top: 0 });
   }, [page]);
 
-  const totalPages =
-    status === "PUBLISHED"
-      ? publishedCards.data?.meta.pagination.totalPages || 1
-      : moderatedCards.data?.meta.pagination.totalPages || 1;
-  const hasNext =
-    status === "PUBLISHED"
-      ? publishedCards.data?.meta.pagination.hasNext || false
-      : moderatedCards.data?.meta.pagination.hasNext || false;
-  const hasPrev =
-    status === "PUBLISHED"
-      ? publishedCards.data?.meta.pagination.hasPrev || false
-      : moderatedCards.data?.meta.pagination.hasPrev || false;
+  const totalPages = cards?.meta.pagination.totalPages || 1;
+  const hasNext = cards?.meta.pagination.hasNext || false;
+  const hasPrev = cards?.meta.pagination.hasPrev || false;
   const pages = Array.from({ length: totalPages }, (_, index) => index + 1);
 
   const setPage = (nextPage: number) =>
@@ -106,6 +90,8 @@ export function YnAdmin() {
     setSearchParams((prev) => {
       prev.set("status", nextStatus);
       prev.set("page", "1");
+      prev.delete("idSort");
+      prev.delete("nameSort");
       return prev;
     });
 
@@ -134,6 +120,11 @@ export function YnAdmin() {
               {option.value === "PENDING" && (
                 <span className="inline-flex shrink-0 items-center justify-center rounded-full text-sm tabular-nums">
                   {pendingCards.data?.meta.pagination.total ?? "-"}
+                </span>
+              )}
+              {option.value === "REJECTED" && (
+                <span className="inline-flex shrink-0 items-center justify-center rounded-full text-sm tabular-nums">
+                  {rejectedCards.data?.meta.pagination.total ?? "-"}
                 </span>
               )}
             </Button>

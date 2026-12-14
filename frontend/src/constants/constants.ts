@@ -17,3 +17,9 @@ export const statusOptions: { value: IYnCardStatus; label: string }[] = [
   { value: "PENDING", label: "Ожидают модерацию" },
   { value: "REJECTED", label: "Отклонены" },
 ];
+
+export const PUB_CARDS_LIMIT_BASE = 20;
+export const ADMIN_CARDS_LIMIT_BASE = 32;
+export const PAGE_BASE = 1;
+export const ID_SORT_BASE = "asc";
+export const NAME_SORT_BASE = null;

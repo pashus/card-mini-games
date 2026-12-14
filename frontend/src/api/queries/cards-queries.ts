@@ -1,9 +1,15 @@
 import { api } from "@/api";
+import {
+  ADMIN_CARDS_LIMIT_BASE,
+  ID_SORT_BASE,
+  NAME_SORT_BASE,
+  PAGE_BASE,
+  PUB_CARDS_LIMIT_BASE,
+} from "@/constants";
 import type {
   IYnCardResponse,
-  IYnCardSuggestionsResponse,
   IYnCardStatus,
-  IYnCardSuggestionsParams,
+  IYnCardsAdminParams,
   IYnCardsParams,
   IYnCardsResponse,
   IYnDeleteCardResponse,
@@ -16,10 +22,10 @@ export const cardsQueries = {
   },
 
   getCards: async ({
-    page,
-    limit,
-    idSort = "asc",
-    nameSort = null,
+    page = PAGE_BASE,
+    limit = PUB_CARDS_LIMIT_BASE,
+    idSort = ID_SORT_BASE,
+    nameSort = NAME_SORT_BASE,
   }: IYnCardsParams) => {
     const res = await api.get<IYnCardsResponse>("/yes-no-cards", {
       params: { page, limit, idSort, nameSort },
@@ -27,17 +33,16 @@ export const cardsQueries = {
     return res.data;
   },
 
-  getCardSuggestions: async ({
-    page,
-    limit,
-    idSort,
-    nameSort,
-    status,
-  }: IYnCardSuggestionsParams) => {
-    const res = await api.get<IYnCardSuggestionsResponse>(
-      "/yes-no-cards/suggestions",
-      { params: { page, limit, idSort, nameSort, status } },
-    );
+  getCardsAdmin: async ({
+    page = PAGE_BASE,
+    limit = ADMIN_CARDS_LIMIT_BASE,
+    idSort = ID_SORT_BASE,
+    nameSort = NAME_SORT_BASE,
+    status = "PUBLISHED",
+  }: IYnCardsAdminParams) => {
+    const res = await api.get<IYnCardsResponse>("/yes-no-cards/admin", {
+      params: { page, limit, idSort, nameSort, status },
+    });
     return res.data;
   },
 
@@ -71,14 +76,10 @@ export const cardsQueries = {
     return res.data;
   },
 
-  updateCardStatus: async (
-    id: number,
-    status: Exclude<IYnCardStatus, "PENDING">,
-  ) => {
-    const res = await api.patch<IYnCardResponse>(
-      `/yes-no-cards/suggestions/${id}/status`,
-      { status },
-    );
+  updateCardStatus: async (id: number, status: IYnCardStatus) => {
+    const res = await api.patch<IYnCardResponse>(`/yes-no-cards/${id}/status`, {
+      status,
+    });
     return res.data;
   },
 };

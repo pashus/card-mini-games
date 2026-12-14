@@ -1,5 +1,5 @@
 export * from "./use-card";
-export * from "./use-card-suggestions";
+export * from "./use-cards-admin";
 export * from "./use-cards";
 export * from "./use-create-card";
 export * from "./use-delete-card";

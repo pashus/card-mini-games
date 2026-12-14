@@ -12,7 +12,7 @@ export interface IYnCard {
   cardColor: string;
   question: string;
   answer: string;
-  status: "PENDING" | "PUBLISHED" | "REJECTED";
+  status: IYnCardStatus;
   categories: IYnCategory[] | [];
   liked: number;
   difficulty: number;
@@ -21,7 +21,7 @@ export interface IYnCard {
   updatedAt: Date;
 }
 
-export type IYnCardStatus = IYnCard["status"];
+export type IYnCardStatus = "PUBLISHED" | "PENDING" | "REJECTED";
 
 export interface IYnReview {
   id: number;
@@ -56,8 +56,6 @@ export interface IYnCardsResponse {
   };
 }
 
-export type IYnCardSuggestionsResponse = IYnCardsResponse;
-
 export interface IYnDeleteCardResponse {
   success: boolean;
   data: IYnCard;
@@ -67,14 +65,14 @@ export interface IYnDeleteCardResponse {
 }
 
 export interface IYnCardsParams {
-  page: number;
-  limit: number;
+  page?: number;
+  limit?: number;
   idSort?: string | null;
   nameSort?: string | null;
 }
 
-export interface IYnCardSuggestionsParams extends IYnCardsParams {
-  status: IYnCardStatus;
+export interface IYnCardsAdminParams extends IYnCardsParams {
+  status?: IYnCardStatus;
 }
 
 export interface IYnReviewResponse {
