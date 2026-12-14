@@ -12,6 +12,7 @@ export async function mapCard(card: any, ...other: any) {
 
   const nextCardIdObj = await prisma.yes_no_cards.findFirst({
     where: {
+      status: "PUBLISHED",
       id: {
         gt: card.id,
       },

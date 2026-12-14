@@ -38,7 +38,7 @@ export function YnAdminCreateCardModal({
         <DialogHeader>
           <DialogTitle className="text-center">Создание данетки</DialogTitle>
           <YnAdminCreateCardForm
-            onClose={() => setOpen(false)}
+            onSuccess={() => setOpen(false)}
             onPendingChange={setIsPending}
           />
         </DialogHeader>

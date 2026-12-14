@@ -1,4 +1,5 @@
 import prisma from "../prisma";
+import type { TYnCardStatus } from "../types";
 import { mapCard } from "../utils";
 
 export async function createCardService(
@@ -8,6 +9,7 @@ export async function createCardService(
   answer: string,
   image: string,
   categories: number[],
+  status: TYnCardStatus = "PUBLISHED",
 ) {
   const card = await prisma.yes_no_cards.create({
     data: {
@@ -16,6 +18,7 @@ export async function createCardService(
       question,
       answer,
       image,
+      status,
       categories: {
         create: categories.map((categoryId: number) => ({
           category: {
@@ -40,8 +43,8 @@ export async function createCardService(
 }
 
 export async function getCardService(id: number) {
-  const card = await prisma.yes_no_cards.findUnique({
-    where: { id },
+  const card = await prisma.yes_no_cards.findFirst({
+    where: { id, status: "PUBLISHED" },
     include: {
       categories: {
         include: {
@@ -65,6 +68,7 @@ export async function getCardsService(
   nameSort: "asc" | "desc" | undefined = undefined,
 ) {
   const cards = await prisma.yes_no_cards.findMany({
+    where: { status: "PUBLISHED" },
     skip: (page - 1) * limit,
     take: limit,
     include: {
@@ -77,13 +81,76 @@ export async function getCardsService(
     orderBy: [{ title: nameSort }, { id: idSort }],
   });
 
-  const total = await prisma.yes_no_cards.count();
+  const total = await prisma.yes_no_cards.count({
+    where: { status: "PUBLISHED" },
+  });
   const mappedCards = await Promise.all(cards.map((card) => mapCard(card)));
 
   return {
     cards: mappedCards,
     total,
   };
+}
+
+export async function getCardSuggestionsService(
+  status: TYnCardStatus = "PENDING",
+  page = 1,
+  limit = 12,
+  idSort: "asc" | "desc" = "desc",
+  nameSort: "asc" | "desc" | undefined = undefined,
+) {
+  const cards = await prisma.yes_no_cards.findMany({
+    where: { status },
+    skip: (page - 1) * limit,
+    take: limit,
+    include: {
+      categories: {
+        include: {
+          category: true,
+        },
+      },
+    },
+    orderBy: [{ title: nameSort }, { id: idSort }],
+  });
+
+  const total = await prisma.yes_no_cards.count({ where: { status } });
+  const mappedCards = await Promise.all(cards.map((card) => mapCard(card)));
+
+  return {
+    cards: mappedCards,
+    total,
+  };
+}
+
+export async function updateCardStatusService(
+  id: number,
+  status: Exclude<TYnCardStatus, "PENDING">,
+) {
+  const result = await prisma.yes_no_cards.updateMany({
+    where: { id, status: "PENDING" },
+    data: { status },
+  });
+
+  if (result.count === 0) {
+    return null;
+  }
+
+  const card = await prisma.yes_no_cards.findUnique({
+    where: { id },
+    include: {
+      categories: {
+        include: {
+          category: true,
+        },
+      },
+    },
+  });
+
+  if (!card) {
+    return null;
+  }
+
+  return mapCard(card);
 }
 
 export async function updateCardService(

@@ -40,7 +40,7 @@ export function Header({ className }: HeaderProps) {
               />
             </Link>
           )} */}
-          <Link className="text-2xl" to="/admin/yes-no-game">
+          <Link className="text-2xl" to="/admin/yes-no-game?status=PUBLISHED">
             <LuAngry
               strokeWidth={2.5}
               className="transition hover:text-black/80"

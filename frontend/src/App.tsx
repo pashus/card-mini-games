@@ -10,6 +10,7 @@ import {
   YnCardPage,
   NotFoundPage,
   YnPage,
+  YnSuggestCardPage,
 } from "@/pages";
 import { Layout } from "@/components/layout";
 import { RestInPeacePage } from "./pages/rest-in-peace/rest-in-peace-page";
@@ -32,6 +33,7 @@ function App() {
         { path: "/", Component: HomePage },
         { path: "/yes-no-game", Component: YnPage },
         { path: "/yes-no-game/card/:id", Component: YnCardPage },
+        { path: "/yes-no-game/suggest-card", Component: YnSuggestCardPage },
         { path: "/dark-jack-game", element: <div>Тёмный Джек</div> },
         { path: "/not-found", Component: NotFoundPage },
         { path: "*", element: <Navigate to="/not-found" replace /> },

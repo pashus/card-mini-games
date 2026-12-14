@@ -1,6 +1,8 @@
 import { useEffect, useRef } from "react";
 import { useSearchParams } from "react-router-dom";
-import { useCards } from "@/hooks";
+import { useCardSuggestions, useCards } from "@/hooks";
+import type { IYnCardStatus } from "@/types";
+import { Button } from "../ui/button";
 import {
   Pagination,
   PaginationContent,
@@ -14,6 +16,7 @@ import { YnAdminCreateCategoriesModal } from "./yn-admin-create-categories-modal
 import { YnAdminLogoutModal } from "./yn-admin-logout-modal";
 import { YnSkeletonTable } from "./yn-skeleton";
 import { YnAdminTable } from "./yn-admin-table";
+import { statusOptions } from "@/constants";
 
 export function YnAdmin() {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -23,13 +26,31 @@ export function YnAdmin() {
   const page = Number(searchParams.get("page")) || 1;
   const nameSort = searchParams.get("nameSort") || null;
   const idSort = searchParams.get("idSort") || null;
+  const status = (searchParams.get("status") ?? "PUBLISHED") as IYnCardStatus;
 
-  const {
-    data: cards,
-    isLoading,
-    isFetching,
-    isError,
-  } = useCards({ page, limit, idSort, nameSort });
+  const publishedCards = useCards({ page, limit, idSort, nameSort });
+  const moderatedCards = useCardSuggestions(
+    { page, limit, idSort, nameSort, status },
+    status !== "PUBLISHED",
+  );
+  const pendingCards = useCardSuggestions({
+    page: 1,
+    limit: 1,
+    status: "PENDING",
+  });
+
+  const cards =
+    status === "PUBLISHED" ? publishedCards.data : moderatedCards.data;
+  const isLoading =
+    status === "PUBLISHED"
+      ? publishedCards.isLoading
+      : moderatedCards.isLoading;
+  const isFetching =
+    status === "PUBLISHED"
+      ? publishedCards.isFetching
+      : moderatedCards.isFetching;
+  const isError =
+    status === "PUBLISHED" ? publishedCards.isError : moderatedCards.isError;
 
   useEffect(() => {
     if (window.innerWidth < 768)
@@ -40,9 +61,18 @@ export function YnAdmin() {
     if (window.innerWidth >= 768) window.scrollTo({ behavior: "auto", top: 0 });
   }, [page]);
 
-  const totalPages = cards?.meta.pagination.totalPages || 1;
-  const hasNext = cards?.meta.pagination.hasNext || false;
-  const hasPrev = cards?.meta.pagination.hasPrev || false;
+  const totalPages =
+    status === "PUBLISHED"
+      ? publishedCards.data?.meta.pagination.totalPages || 1
+      : moderatedCards.data?.meta.pagination.totalPages || 1;
+  const hasNext =
+    status === "PUBLISHED"
+      ? publishedCards.data?.meta.pagination.hasNext || false
+      : moderatedCards.data?.meta.pagination.hasNext || false;
+  const hasPrev =
+    status === "PUBLISHED"
+      ? publishedCards.data?.meta.pagination.hasPrev || false
+      : moderatedCards.data?.meta.pagination.hasPrev || false;
   const pages = Array.from({ length: totalPages }, (_, index) => index + 1);
 
   const setPage = (nextPage: number) =>
@@ -72,6 +102,13 @@ export function YnAdmin() {
       return prev;
     });
 
+  const setStatus = (nextStatus: IYnCardStatus) =>
+    setSearchParams((prev) => {
+      prev.set("status", nextStatus);
+      prev.set("page", "1");
+      return prev;
+    });
+
   return (
     <div className="flex flex-1 flex-col">
       <section className="mx-auto max-w-7xl px-6 pt-15 text-center lg:px-0">
@@ -84,16 +121,35 @@ export function YnAdmin() {
           <YnAdminLogoutModal className="mx-auto shrink lg:mx-0 lg:max-w-none" />
         </div>
 
+        <div className="mt-6 flex flex-wrap justify-center gap-2 px-6 lg:justify-start lg:px-0">
+          {statusOptions.map((option) => (
+            <Button
+              key={option.value}
+              type="button"
+              className="text-base"
+              variant={status === option.value ? "default" : "outline"}
+              onClick={() => setStatus(option.value)}
+            >
+              {option.label}
+              {option.value === "PENDING" && (
+                <span className="inline-flex shrink-0 items-center justify-center rounded-full text-sm tabular-nums">
+                  {pendingCards.data?.meta.pagination.total ?? "-"}
+                </span>
+              )}
+            </Button>
+          ))}
+        </div>
+
         {isLoading && <YnSkeletonTable />}
 
         {!isLoading && cards?.data.length === 0 && (
-          <p className="mt-4 px-6 text-center text-lg opacity-70 lg:px-0 lg:text-start">
+          <p className="mt-4 px-6 text-center text-lg opacity-70 lg:px-0">
             Карточек нет
           </p>
         )}
 
         {isError && (
-          <p className="mt-4 px-6 text-center text-lg opacity-70 lg:px-0 lg:text-start">
+          <p className="mt-4 px-6 text-center text-lg opacity-70 lg:px-0">
             Произошла ошибка при загрузке карточек
           </p>
         )}
@@ -105,6 +161,7 @@ export function YnAdmin() {
           >
             <YnAdminTable
               cards={cards.data}
+              status={status}
               isDataFetching={isFetching}
               idSort={idSort}
               limit={limit}

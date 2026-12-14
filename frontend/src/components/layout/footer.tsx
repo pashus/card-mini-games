@@ -28,6 +28,12 @@ export function Footer({ className }: FooterProps) {
             <Link className="transition hover:opacity-75" to="/admin/login">
               Админка
             </Link>
+            <Link
+              className="transition hover:opacity-75"
+              to="/yes-no-game/suggest-card"
+            >
+              Предложить данетку
+            </Link>
           </div>
           <a
             className="transition hover:opacity-75"

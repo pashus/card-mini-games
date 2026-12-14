@@ -1,3 +1,14 @@
+export const CARD_STATUSES = {
+  PENDING: "PENDING",
+  PUBLISHED: "PUBLISHED",
+  REJECTED: "REJECTED",
+} as const;
+
+export const CARD_MODERATION_STATUSES = {
+  PUBLISHED: "PUBLISHED",
+  REJECTED: "REJECTED",
+} as const;
+
 export const CODE_ERROR = {
   400: "BAD_REQUEST",
   401: "UNAUTHORIZED",
@@ -5,4 +16,4 @@ export const CODE_ERROR = {
   404: "NOT_FOUND",
   418: "I_AM_A_TEAPOT",
   500: "SERVER_ERROR",
-};
+} as const;

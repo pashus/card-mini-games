@@ -3,7 +3,7 @@ import { Controller, useForm } from "react-hook-form";
 import z from "zod";
 import { Field, FieldError, FieldGroup, FieldLabel } from "../ui/field";
 import { Input } from "../ui/input";
-import { useCreateCard } from "@/hooks";
+import { useCreateCard, useSuggestCard } from "@/hooks";
 import { HexColorPicker } from "react-colorful";
 import { useEffect, useRef, useState } from "react";
 import { ImageUpload } from "../image-form";
@@ -39,15 +39,22 @@ const formSchema = z.object({
 });
 
 interface YnAdminCreateCardFormProps {
-  onClose: () => void;
-  onPendingChange: (pending: boolean) => void;
+  mode?: "create" | "suggestion";
+  onSuccess?: () => void;
+  onPendingChange?: (pending: boolean) => void;
+  showSuggestButton?: boolean;
 }
 
 export function YnAdminCreateCardForm({
-  onClose,
+  mode = "create",
+  onSuccess,
   onPendingChange,
+  showSuggestButton: showSubmitButton = false,
 }: YnAdminCreateCardFormProps) {
-  const { mutate, isPending } = useCreateCard();
+  const createCard = useCreateCard();
+  const suggestCard = useSuggestCard();
+  const { mutate, isPending, isError } =
+    mode === "suggestion" ? suggestCard : createCard;
   const {
     data: categories,
     isLoading: isCategoriesLoading,
@@ -60,7 +67,7 @@ export function YnAdminCreateCardForm({
   const cardPickerRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
-    onPendingChange(isPending);
+    onPendingChange?.(isPending);
   }, [isPending, onPendingChange]);
 
   useEffect(() => {
@@ -108,7 +115,7 @@ export function YnAdminCreateCardForm({
     mutate(formData, {
       onSuccess: () => {
         form.reset();
-        onClose();
+        onSuccess?.();
       },
     });
   }
@@ -336,6 +343,21 @@ export function YnAdminCreateCardForm({
             }}
           />
         </FieldGroup>
+        {isError && (
+          <p className="text-destructive mt-4 text-sm">
+            Не удалось отправить данетку. Попробуйте ещё раз позже.
+          </p>
+        )}
+        {showSubmitButton && (
+          <Button
+            type="submit"
+            size="lg"
+            className="mt-5 w-full cursor-pointer text-lg"
+            disabled={isPending}
+          >
+            {isPending ? "Отправка..." : "Предложить данетку"}
+          </Button>
+        )}
       </form>
     </div>
   );

@@ -7,6 +7,12 @@ datasource db {
   provider = "postgresql"
 }
 
+enum CardStatus {
+  PENDING
+  PUBLISHED
+  REJECTED
+}
+
 model yes_no_cards {
   id              Int               @id @default(autoincrement())
   title           String
@@ -14,11 +20,14 @@ model yes_no_cards {
   cardColor       String            @db.VarChar(7)
   question        String
   answer          String
+  status          CardStatus        @default(PUBLISHED)
   createdAt       DateTime          @default(now()) @db.Timestamptz(6)
   updatedAt       DateTime          @default(now()) @db.Timestamptz(6)
   
   reviews         reviews[]
   categories card_to_categories[]
+
+  @@index([status, createdAt])
 }
 
 model categories {
