@@ -20,6 +20,9 @@ export async function mapCard(card: any, ...other: any) {
     select: {
       id: true,
     },
+    orderBy: {
+      id: "asc",
+    },
   });
 
   const avgDuration = Math.round(avg._avg.duration ?? 0);
