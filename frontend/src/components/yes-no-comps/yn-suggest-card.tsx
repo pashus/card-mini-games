@@ -2,8 +2,8 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { Button } from "../ui/button";
 import { TextArrow } from "../text-arrow";
-import { YnAdminCreateCardForm } from "./yn-admin-create-card-form";
 import { Card, CardContent, CardFooter, CardTitle } from "../ui/card";
+import { YnCreateCardForm } from "./yn-create-card-form";
 
 export function YnSuggestCard() {
   const [isSubmitted, setIsSubmitted] = useState(false);
@@ -19,7 +19,7 @@ export function YnSuggestCard() {
       </section>
 
       <section className="mx-auto w-full max-w-3xl px-6 pt-7">
-        <h1 className="text-center text-4xl font-bold tracking-wider">
+        <h1 className="text-center text-4xl font-bold tracking-wide">
           Предложить данетку
         </h1>
         <p className="mt-4 text-center text-lg opacity-80">
@@ -44,7 +44,7 @@ export function YnSuggestCard() {
             </>
           ) : (
             <CardContent>
-              <YnAdminCreateCardForm
+              <YnCreateCardForm
                 mode="suggestion"
                 onSuccess={() => setIsSubmitted(true)}
                 showSuggestButton

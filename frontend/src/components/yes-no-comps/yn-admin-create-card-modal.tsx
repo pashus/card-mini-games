@@ -7,7 +7,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from "../ui/dialog";
-import { YnAdminCreateCardForm } from "./yn-admin-create-card-form";
+import { YnCreateCardForm } from "./yn-create-card-form";
 import { cn } from "@/lib/utils";
 import { FilePlus } from "lucide-react";
 
@@ -37,9 +37,10 @@ export function YnAdminCreateCardModal({
       <DialogContent className="max-h-[90svh] overflow-y-auto">
         <DialogHeader>
           <DialogTitle className="text-center">Создание данетки</DialogTitle>
-          <YnAdminCreateCardForm
+          <YnCreateCardForm
             onSuccess={() => setOpen(false)}
             onPendingChange={setIsPending}
+            mode="create"
           />
         </DialogHeader>
         <DialogFooter>

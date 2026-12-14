@@ -141,9 +141,6 @@ export function YnFeedBackForm({ cardId, enteredAt }: IYnFeedBackFormProps) {
                   >
                     Сколько минут решали?
                   </FieldLabel>
-                  <FieldLabel className="text-md text-end font-normal">
-                    Вы&nbsp;зашли на&nbsp;страницу&nbsp;в {enteredAt}
-                  </FieldLabel>
                 </FieldGroup>
                 <Input
                   id="minutesInput"
@@ -152,8 +149,11 @@ export function YnFeedBackForm({ cardId, enteredAt }: IYnFeedBackFormProps) {
                   onChange={(e) => {
                     field.onChange(Number(e.target.value));
                   }}
-                  className="bg-card-review-buttons mb-1 h-12 rounded-sm border-0 px-4 py-2 text-xl! transition"
+                  className="bg-card-review-buttons h-12 rounded-sm border-0 px-4 py-2 text-xl! transition"
                 />
+                <FieldLabel className="text-md w-fit! self-end font-normal">
+                  Вы&nbsp;зашли на&nbsp;страницу&nbsp;в {enteredAt}
+                </FieldLabel>
                 {fieldState.invalid && (
                   <FieldError errors={[fieldState.error]} />
                 )}

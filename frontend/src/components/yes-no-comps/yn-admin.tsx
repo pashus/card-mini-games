@@ -98,16 +98,18 @@ export function YnAdmin() {
   return (
     <div className="flex flex-1 flex-col">
       <section className="mx-auto max-w-7xl px-6 pt-15 text-center lg:px-0">
-        <h1 className="text-4xl font-bold tracking-wider">Данетки</h1>
+        <h1 className="text-4xl font-bold tracking-wide">Данетки</h1>
       </section>
-      <section className="mx-auto mt-8 w-full max-w-7xl md:mt-12">
+      <section className="mx-auto mt-8 w-full max-w-[1600px] md:mt-12">
         <div className="flex flex-col gap-0 px-6 md:flex-row md:gap-4 lg:justify-end lg:px-0">
           <YnAdminCreateCardModal className="mx-auto shrink lg:mx-0 lg:max-w-none" />
           <YnAdminCreateCategoriesModal className="mx-auto shrink lg:mx-0 lg:max-w-none" />
           <YnAdminLogoutModal className="mx-auto shrink lg:mx-0 lg:max-w-none" />
         </div>
+      </section>
 
-        <div className="mt-6 flex flex-wrap justify-center gap-2 px-6 lg:justify-start lg:px-0">
+      <section className="mx-auto mt-6 w-full max-w-[1600px]">
+        <div className="flex flex-wrap justify-center gap-2 px-6 lg:justify-start lg:px-0">
           {statusOptions.map((option) => (
             <Button
               key={option.value}

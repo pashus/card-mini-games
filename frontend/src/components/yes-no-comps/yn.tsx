@@ -57,7 +57,7 @@ export function Yn() {
 
       <section className="mx-auto max-w-7xl px-6 pt-7 text-center lg:px-0">
         <div className="flex items-center justify-center gap-2">
-          <h1 className="text-center text-4xl font-bold tracking-wider">
+          <h1 className="text-center text-4xl font-bold tracking-wide">
             Данетки
           </h1>
           <YnRulesModal />
@@ -70,7 +70,7 @@ export function Yn() {
 
       <div className="flex flex-1 flex-col justify-between">
         <section className="mx-auto mt-16 w-full max-w-7xl">
-          <h2 className="mb-6 px-6 text-2xl font-semibold tracking-wider lg:px-0">
+          <h2 className="mb-6 px-6 text-2xl font-semibold tracking-wide lg:px-0">
             Выберите данетку
           </h2>
 

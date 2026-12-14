@@ -8,7 +8,7 @@ export function RestInPeace() {
         backgroundPosition: "center",
       }}
     >
-      <h1 className="self-center pt-6 text-center text-4xl font-bold tracking-wider opacity-90">
+      <h1 className="self-center pt-6 text-center text-4xl font-bold tracking-wide opacity-90">
         Rest in peace
       </h1>
       <section className="mx-auto mb-12 flex w-full max-w-7xl flex-col items-center gap-4 self-center px-6 pt-7 text-center lg:px-0">

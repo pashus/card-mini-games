@@ -11,7 +11,7 @@ export { YnFeedBackForm } from "./yes-no-comps/yn-feed-back-form";
 export { YnAdmin } from "./yes-no-comps/yn-admin";
 export { YnAdminTable } from "./yes-no-comps/yn-admin-table";
 export { YnAdminCreateCardModal } from "./yes-no-comps/yn-admin-create-card-modal";
-export { YnAdminCreateCardForm } from "./yes-no-comps/yn-admin-create-card-form";
+export { YnCreateCardForm } from "./yes-no-comps/yn-create-card-form";
 export { DeleteButton } from "./delete-button";
 export { EditButton } from "./edit-button";
 export { YnAdminEditCardForm } from "./yes-no-comps/yn-admin-edit-card-form";

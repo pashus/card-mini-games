@@ -26,11 +26,12 @@ export function Header({ className }: HeaderProps) {
           {isAdminRoute ? "Админка" : "Карточные игрушки"}
         </Link>
         <div className="flex gap-4">
-          <Link className="text-2xl" to="/yes-no-game">
-            <LuSmile
-              strokeWidth={2.5}
-              className="transition hover:text-black/80"
-            />
+          <Link
+            className="flex flex-col items-center transition hover:text-black/80"
+            to="/yes-no-game"
+          >
+            <LuSmile strokeWidth={2.5} size={24} className="" />
+            <span className="hidden text-sm font-medium sm:block">Данетки</span>
           </Link>
           {/* {!isAuth && (
             <Link className="text-2xl" to="/admin/login">
@@ -40,17 +41,19 @@ export function Header({ className }: HeaderProps) {
               />
             </Link>
           )} */}
-          <Link className="text-2xl" to="/admin/yes-no-game?status=PUBLISHED">
-            <LuAngry
-              strokeWidth={2.5}
-              className="transition hover:text-black/80"
-            />
+          <Link
+            className="flex flex-col items-center transition hover:text-black/80"
+            to="/admin/yes-no-game?status=PUBLISHED"
+          >
+            <LuAngry strokeWidth={2.5} size={24} className="" />
+            <span className="hidden text-sm font-medium sm:block">Админка</span>
           </Link>
-          <Link className="text-2xl" to="/rip">
-            <LuFrown
-              strokeWidth={2.5}
-              className="transition hover:text-black/80"
-            />
+          <Link
+            className="flex flex-col items-center transition hover:text-black/80"
+            to="/rip"
+          >
+            <LuFrown strokeWidth={2.5} size={24} className="" />
+            <span className="hidden text-sm font-medium sm:block">RIP</span>
           </Link>
         </div>
       </div>

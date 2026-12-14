@@ -95,6 +95,9 @@ export function YnAdminTable({
               Вопрос
             </TableHead>
             <TableHead className="hover:bg-muted/50 transition">
+              Ответ
+            </TableHead>
+            <TableHead className="hover:bg-muted/50 transition">
               Категории
             </TableHead>
             <TableHead className="hover:bg-muted/50 transition">
@@ -137,9 +140,14 @@ export function YnAdminTable({
               <TableCell className="max-w-48 truncate font-medium">
                 {card.title}
               </TableCell>
-              <TableCell className="w-50 whitespace-normal">
+              <TableCell className="max-w-50 whitespace-normal">
                 <p className="max-w-xs wrap-break-word whitespace-normal">
                   {card.question}
+                </p>
+              </TableCell>
+              <TableCell className="max-w-50 whitespace-normal">
+                <p className="max-w-xs wrap-break-word whitespace-normal">
+                  {card.answer}
                 </p>
               </TableCell>
               <TableCell>
@@ -206,7 +214,7 @@ export function YnAdminTable({
         </TableBody>
         <TableFooter>
           <TableRow className="bg-cards-list">
-            <TableCell colSpan={9} className="px-0">
+            <TableCell colSpan={10} className="px-0">
               <div className="relative flex max-w-37.5 min-w-25 items-center gap-2 lg:ml-auto">
                 <LimitInput limit={limit} onLimitChange={onLimitChange} />
               </div>
